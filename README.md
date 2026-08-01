@@ -40,7 +40,7 @@ Example:
 ## 🚀 How to Use
 
 1. **Run the executable:**  
-   Navigate to `Executable/dist/FileSorter.exe` and launch the application.
+   Navigate to `FileSorter.exe` and launch the application.
 
 2. **Configure the JSON file:**  
    - Either rename `mapping_template.json` to `mapping.json`, or  
