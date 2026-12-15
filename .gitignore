@@ -8,6 +8,10 @@ dist/
 .venv/
 env/
 venv/
+/.idea/
+.idea
 Executable/
 mapping.json
-/.idea/
+# Test artifacts & logs
+tests/sandbox/
+*.log

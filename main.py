@@ -26,17 +26,18 @@ l.setLevel(logging.INFO)
 
 
 try:
-    with open(config_path, "r") as f:
+    with open(config_path, "r", encoding="utf-8") as f:
         config = json.load(f)
     source_folder = config["watch_folder"]
-    mapping = config["mappings"]
 except Exception as e:
     l.critical(f"Failed to load config from {config_path}: {e}")
-    sys.exit(1)  # Terminate safely if the config is missing
+    sys.exit(1)
 
 if __name__ == "__main__":
     l.info("Starting File Automation Service...")
-    handler = FileHandler(mapping)
+    handler = FileHandler(config)
+    handler.OnBoot()
+
     observer = Observer()
     observer.schedule(handler, source_folder, recursive=False)
     observer.start()
@@ -52,3 +53,4 @@ if __name__ == "__main__":
         observer.stop()
 
     observer.join()
+    handler.queue.join()  # Wait for any queued file moves to finish before exiting
